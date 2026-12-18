@@ -1019,6 +1019,7 @@ var createAndCleanDatasetDict = function createAndCleanDatasetDict(dataset) {
             "author": null,
             "author_email": null,
             "conforms_to": [""],
+            "contact_name": "",
             "contact_email": "",
             "contact_url": "",
             "frequency": "nunca",
@@ -1060,8 +1061,10 @@ var createAndCleanDatasetDict = function createAndCleanDatasetDict(dataset) {
         return dataset_dict
 
     } catch (error){
-        reject(error)
+        logger.error('Error construyendo el diccionario del dataset: ' + error);
+        return false
     }
 }
 
 module.exports = router;
+module.exports.createAndCleanDatasetDict = createAndCleanDatasetDict;

@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   - `?dataset=<name or id>` returns the visits of a single dataset: `{"success": true, "result": {"dataset": "<name>", "count": N}}`. 404 if the dataset does not exist or is not public, 400 if the parameter is invalid.
 ## Updated
 - Functionality bugs fixed (admin)
+- `POST`/`PUT /aod/services/admin/dataset` adapted to the new CKAN dataset schema (`ckanext-aod-schema`, ODA-1960). `createAndCleanDatasetDict` now forwards the new field `contact_name`, so editing a dataset no longer blanks it. Granularity, data dictionary and data quality stay as extras (`Granularity`, `Data Dictionary`, `Data Dictionary URL0..N`, `Data Quality`, `Data Quality URL0..N`) and go through `extras` as before.
+  - **Breaking for clients:** like the rest of the keys of the dictionary, `contact_name` must be present in the request body (empty value allowed: `""`); otherwise the response is `400 Parámetros incorrectos`. The front must send it before this version is deployed.
+  - Fixed: an exception while building the dictionary called an undefined `reject`; it is now logged and answered as `Parámetros incorrectos`.
+  - Tests: `server/routes/admin/__tests__/datasets-schema.test.js`.
 
 ## [1.4.0] - 2018-05-31
 - Fixed: Searcher autocomplete modified to write lowercase, hide results optimized.
